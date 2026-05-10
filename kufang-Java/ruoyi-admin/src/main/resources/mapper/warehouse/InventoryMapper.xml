@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.warehouse.mapper.InventoryMapper">
+
+    <resultMap type="Inventory" id="InventoryResult">
+        <result property="id"    column="id"    />
+        <result property="productId"    column="product_id"    />
+        <result property="productCode"    column="product_code"    />
+        <result property="productName"    column="product_name"    />
+        <result property="warehouseId"    column="warehouse_id"    />
+        <result property="warehouseCode"    column="warehouse_code"    />
+        <result property="warehouseName"    column="warehouse_name"    />
+        <result property="stockNum"    column="stock_num"    />
+        <result property="safetyStock"    column="safety_stock"    />
+        <result property="lockedStock"    column="locked_stock"    />
+        <result property="availableStock"    column="available_stock"    />
+        <result property="unit"    column="unit"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="delFlag"    column="del_flag"    />
+    </resultMap>
+
+    <!-- 修改 selectInventoryVo -->
+    <sql id="selectInventoryVo">
+        select id, product_id, 
+        product_code, product_name, 
+        warehouse_id, warehouse_code, 
+        warehouse_name, 
+        stock_num, safety_stock, 
+        locked_stock, 
+        unit,
+        create_by, create_time, 
+        update_by, update_time, del_flag
+        from inventory
+    </sql>
+
+    <!-- 修改查询列表的SQL -->
+    <select id="selectInventoryList" parameterType="Inventory" resultMap="InventoryResult">
+        <include refid="selectInventoryVo"/>
+        <where>
+            del_flag = '0'
+            <if test="productId != null  and productId != ''">
+                and product_id = #{productId}
+            </if>
+            <if test="warehouseId != null  and warehouseId != ''">
+                and warehouse_id = #{warehouseId}
+            </if>
+            <if test="stockNum != null ">
+                and stock_num = #{stockNum}
+            </if>
+        </where>
+        order by update_time desc
+    </select>
+
+    <select id="selectInventoryByProductAndWarehouse" resultMap="InventoryResult">
+        <include refid="selectInventoryVo"/>
+        where product_id = #{productId} and warehouse_id = #{warehouseId} and del_flag = '0'
+    </select>
+
+<!--    <select id="selectInventoryByProductAndWarehouse" resultMap="InventoryResult">-->
+<!--        <include refid="selectInventoryVo"/>-->
+<!--        where product_id = #{productId} and warehouse_id = #{warehouseId} and del_flag = '0'-->
+<!--    </select>-->
+
+    <insert id="insertInventory" parameterType="Inventory" useGeneratedKeys="true" keyProperty="id">
+        insert into inventory
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="productId != null">product_id,</if>
+            <if test="productCode != null and productCode != ''">product_code,</if>
+            <if test="productName != null and productName != ''">product_name,</if>
+            <if test="warehouseId != null">warehouse_id,</if>
+            <if test="warehouseCode != null and warehouseCode != ''">warehouse_code,</if>
+            <if test="warehouseName != null and warehouseName != ''">warehouse_name,</if>
+            <if test="stockNum != null">stock_num,</if>
+            <if test="safetyStock != null">safety_stock,</if>
+            <if test="lockedStock != null">locked_stock,</if>
+            <if test="unit != null and unit != ''">unit,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="delFlag != null">del_flag,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="productId != null">#{productId},</if>
+            <if test="productCode != null and productCode != ''">#{productCode},</if>
+            <if test="productName != null and productName != ''">#{productName},</if>
+            <if test="warehouseId != null">#{warehouseId},</if>
+            <if test="warehouseCode != null and warehouseCode != ''">#{warehouseCode},</if>
+            <if test="warehouseName != null and warehouseName != ''">#{warehouseName},</if>
+            <if test="stockNum != null">#{stockNum},</if>
+            <if test="safetyStock != null">#{safetyStock},</if>
+            <if test="lockedStock != null">#{lockedStock},</if>
+            <if test="unit != null and unit != ''">#{unit},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="delFlag != null">#{delFlag},</if>
+        </trim>
+    </insert>
+
+    <update id="updateInventory" parameterType="Inventory">
+        update inventory
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="productId != null">product_id = #{productId},</if>
+            <if test="productCode != null and productCode != ''">product_code = #{productCode},</if>
+            <if test="productName != null and productName != ''">product_name = #{productName},</if>
+            <if test="warehouseId != null">warehouse_id = #{warehouseId},</if>
+            <if test="warehouseCode != null and warehouseCode != ''">warehouse_code = #{warehouseCode},</if>
+            <if test="warehouseName != null and warehouseName != ''">warehouse_name = #{warehouseName},</if>
+            <if test="stockNum != null">stock_num = #{stockNum},</if>
+            <if test="safetyStock != null">safety_stock = #{safetyStock},</if>
+            <if test="lockedStock != null">locked_stock = #{lockedStock},</if>
+            <if test="unit != null and unit != ''">unit = #{unit},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="delFlag != null">del_flag = #{delFlag},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteInventoryById" parameterType="Long">
+        delete from inventory where id = #{id}
+    </delete>
+
+    <delete id="deleteInventoryByIds" parameterType="String">
+        delete from inventory where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>
